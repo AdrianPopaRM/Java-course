@@ -1,0 +1,32 @@
+<html>
+<head>
+    <link rel='stylesheet' type='text/css' href='add.css'/>
+</head>
+
+<body>
+    <H1> Edit new note </H1>
+
+    <form method="post">
+
+        Id:
+        <input type="text" name="id" value="$currentId" readonly>
+        <br>
+
+        Description:
+        <input type="text" name="description" value="$currentDescription">
+        <br>
+
+        Date:
+        <input type="date" name="dueDate" value="$currentDueDate">
+        <br>
+
+        <select name="priority">
+            <option value="LOW"> Low </option>
+            <option value="MEDIUM"> Medium </option>
+            <option value="HIGH"> High </option>
+        </select>
+        <br>
+
+        <input type="submit">
+    </form>
+</body>

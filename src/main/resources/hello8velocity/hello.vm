@@ -1,0 +1,14 @@
+<html>
+<b>Hello, $name welcome back!</b>
+<br/>
+<a href='/logout'>Forget me!</a>
+
+<br>
+<br/>
+<br/>
+<b>Current session: <br/>
+<b>Id: $reqId </b>
+<br/>Creation time: $time</b>
+<br/>Last access: $lastTime</b>
+<br/>Expiration timeout: $expTimeout</b>
+<br/>Attributes: $attributes</b>

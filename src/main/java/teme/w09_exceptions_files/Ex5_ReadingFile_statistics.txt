@@ -1,0 +1,6 @@
+Number of words: 25
+Longest word is: factoring
+Words and their usage count: 
+{123=1, 3=1, a=4, abnormal=1, and=1, factoring=5, large=1, normal=3, number=1, residual=3, soda=2, two=2}
+Top 5 used words: 
+{factoring=5, a=4, normal=3, residual=3, soda=2}

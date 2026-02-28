@@ -1,0 +1,218 @@
+package teme.w08_streams.ex0_warmup;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
+import static java.util.stream.Collectors.counting;
+
+class StreamsWarmup {
+
+    //--- a) Common intermediary operations ---//
+    static List<Integer> onlyBetween10And100(List<Integer> numbers) {
+        return numbers
+                .stream()
+                .filter(n -> n >= 10 && n <= 100)
+                .collect(Collectors.toList());
+    }
+
+    static List<String> startWithLetterAndHaveLength(char letter, int wordLength, List<String> words) {
+        return words
+                .stream()
+                .filter(word -> word.length() == wordLength && isFirstLetterEqualTo(word, letter))
+                .collect(Collectors.toList());
+    }
+
+    static List<String> withoutEmptyStringsAndChangedToUpperAndSorted(String[] arrayOfStrings) {
+        return Arrays.stream(arrayOfStrings)
+                .filter(s -> !s.isEmpty())
+                .map(s -> s.toUpperCase())
+                .sorted()
+                .collect(Collectors.toList());
+    }
+
+    static String addLetterForEvenOdd(List<Integer> numbers) {
+        return numbers
+                .stream()
+                .map(n -> n % 2 == 0 ? "e" + n : "o" + n)
+                .collect(Collectors.joining(","));
+    }
+
+
+    //--- b) Other intermediary operations ---//
+    static List<Integer> only3Smallest(Integer[] numbers) {
+        return Arrays.stream(numbers)
+                .sorted()
+                .limit(3)
+                .collect(Collectors.toList());
+    }
+
+    static List<Integer> only3SmallestNoDuplicates(Integer[] numbers) {
+        return Arrays.stream(numbers)
+                .distinct()
+                .sorted()
+                .limit(3)
+                .collect(Collectors.toList());
+    }
+
+    static List<Integer> only3BiggestNoDuplicates(Integer[] numbers) {
+        return Arrays.stream(numbers)
+                .distinct()
+                .sorted(Comparator.reverseOrder())
+                .limit(3)
+                .collect(Collectors.toList());
+    }
+
+
+    //--- c) Terminal operations ---//
+    static long countOfEvenNumbers(List<Integer> numbers) {
+        return numbers
+                .stream()
+                .filter(n -> n % 2 == 0)
+                .count();
+    }
+
+    static void printPositives(double[] numbers) {
+        Arrays.stream(numbers)
+                .filter(n -> n >= 0)
+                .forEach(n -> System.out.println(n));
+    }
+
+    static boolean checkIfAllEven(List<Long> numbers) {
+        return numbers
+                .stream()
+                .allMatch(n -> n % 2 == 0);
+    }
+
+    static String findNameOfFirstPersonWithHairColor(List<Person> persons, HairColor color) {
+        return persons
+                .stream()
+                .filter(p -> p.getHairColor().equals(color))
+                .map(p -> p.getName())
+                .findFirst()
+                .orElse("NONE");
+    }
+
+
+    //--- d) Streams of primitives ---//
+    static double averageAge(List<Person> persons) {
+        return persons
+                .stream()
+                .mapToInt(p -> p.getAge())
+                .average()
+                .orElse(0);
+    }
+
+    static String nameOfOldest(List<Person> persons) {
+        return persons
+                .stream()
+                .max(Comparator.comparingInt(Person::getAge))
+                .map(p -> p.getName())
+                .orElse("NONE");
+    }
+
+
+    //--- e) Generate/Iterate ---//
+    static List<Integer> powGreaterThan(int base, int minValue, int count) {
+        return Stream.iterate(base, (Integer n) -> base * n)
+                .filter(x -> x > minValue)
+                .limit(count)
+                .collect(Collectors.toList());
+    }
+
+    static List<Integer> allSquareNumbersBetween(int minValue, int maxValue) {
+        return IntStream.range(minValue, maxValue + 1)
+                .filter(x -> x % Math.sqrt(x) == 0)
+                .boxed()
+                .collect(Collectors.toList());
+    }
+
+
+    //--- f) Grouping collectors ---//
+    static Map<HairColor, List<Person>> groupedByHairColor(List<Person> persons) {
+        return persons.stream()
+                .collect(Collectors.groupingBy(p -> p.getHairColor()));
+    }
+
+    //OPTIONAL
+    static Map<Character, Long> countChars(String text) {
+        return text.chars()
+                .mapToObj(i -> (char) i)
+                .collect(Collectors.groupingBy(Function.identity(), counting()));
+    }
+
+
+    //--- g) Flat map ---//
+    //OPTIONAL
+    static List<Integer> toFlatList(int[][] array) {
+        return Arrays.stream(array)
+                .flatMap(arr1D -> Arrays.stream(arr1D).boxed())
+                .collect(Collectors.toList());
+    }
+
+    static boolean isFirstLetterEqualTo(String word, char letter) {
+        char[] wordArr = word.toCharArray();
+        if (wordArr[0] == letter) {
+            return true;
+        }
+        return false;
+    }
+
+
+    /**
+     * Some manual tests
+     */
+    public static void main(String[] args) {
+
+        Integer[] numbersArr = {-7, 1, 3, 7, 12, -30, 19, 55, 84, 120, 180, 5, 25, -30, 0, 120};
+        List<Integer> numbers = List.of(numbersArr);
+
+        System.out.println("numbers: " + numbers);
+        System.out.println("onlyBetween10And100: " + onlyBetween10And100(numbers));
+        System.out.println("only3Smallest: " + only3Smallest(numbersArr));
+        System.out.println("only3SmallestNoDuplicates: " + only3SmallestNoDuplicates(numbersArr));
+        System.out.println("only3BiggestNoDuplicates: " + only3BiggestNoDuplicates(numbersArr));
+
+        System.out.println("\nprintPositives():");
+        printPositives(new double[]{3, -5, 7.5, -2.3, 0, 99.9});
+
+        System.out.println("\ncheckIfAllEven(0, 2, 8, -6, 12): " + checkIfAllEven(List.of(0L, 2L, 8L, -6L, 12L)));
+        System.out.println("checkIfAllEven(0, 2, 8, -6, 12, 13): " + checkIfAllEven(List.of(0L, 2L, 8L, -6L, 12L, 13L)));
+
+        System.out.println("\naddLetterForEvenOdd: " + addLetterForEvenOdd(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)));
+
+        System.out.println("startWithLetterAndHaveLength('a', 3, [\"aaabbccccd\", \"aaa\", \"bcd\"]: " +
+                startWithLetterAndHaveLength('a', 3, List.of("aaabbccccd", "aaa", "bcd")));
+        System.out.println("withoutEmptyStringsAndChangedToUpperAndSorted([\"\", \"zz\", \"aabb\", \"\", \"dd\", \"cc\", \"bcd\"]): " +
+                withoutEmptyStringsAndChangedToUpperAndSorted(new String[]{"", "zz", "aabb", "", "dd", "cc", "bcd"}));
+
+        List<Person> persons = List.of(
+                new Person("Andrei", HairColor.BLACK, 20),
+                new Person("Bogdan", HairColor.BROWN, 25),
+                new Person("Codrin", HairColor.BROWN, 22),
+                new Person("Diana", HairColor.BLONDE, 21));
+        System.out.println("\nall persons: " + persons);
+        System.out.println("findNameOfFirstPersonWithHairColor(BROWN): " + findNameOfFirstPersonWithHairColor(persons, HairColor.BROWN));
+        System.out.println("findNameOfFirstPersonWithHairColor(RED): " + findNameOfFirstPersonWithHairColor(persons, HairColor.RED));
+
+        System.out.println("averageAge: " + averageAge(persons));
+        System.out.println("averageAge(empty list): " + averageAge(List.of()));
+
+        System.out.println("nameOfOldest: " + nameOfOldest(persons));
+        System.out.println("nameOfOldest(empty list): " + nameOfOldest(List.of()));
+
+        System.out.println("groupedByHairColor: " + groupedByHairColor(persons));
+
+        System.out.println("\npowGreaterThan(3, 1000, 10): " + powGreaterThan(3, 1000, 10));
+        System.out.println("allSquareNumbersBetween(1000, 2500) :" + allSquareNumbersBetween(1000, 2500));
+
+        System.out.println("\ncountChars('eeaaabbccccdaaxxyyy'): " + countChars("eeaaabbccccdaaxxyyy"));
+
+        System.out.println("\ntoFlatList({{1, 2}, {3}, {4, 5, 6}, {7, 8}}): " + toFlatList(new int[][]{{1, 2}, {3}, {4, 5, 6}, {7, 8}}));
+    }
+}

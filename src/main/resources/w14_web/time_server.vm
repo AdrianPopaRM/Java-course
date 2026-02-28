@@ -1,0 +1,22 @@
+<html>
+<head>
+    <link rel="stylesheet" type='text/css' href='time_server.css'>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Percent</th>
+        </tr>
+        <tr>
+            <td>$date</td>
+            <td>$time</td>
+            <td>$percent</td>
+        </tr>
+    </table>
+
+    </br>
+    <button type='reset' onClick='location.reload()'>Refresh</button>
+</body>

@@ -1,0 +1,68 @@
+package teme.w08_streams.ex5_building_registry;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+class BuildingRegistryWithStreams {
+
+    static int categoriesCount(List<Building> bs) {
+        return (int) bs.stream()
+                .map(b -> b.getCategory())
+                .distinct()
+                .count();
+    }
+
+    static List<String> neighborhoodsList(List<Building> bs) {
+        return bs.stream()
+                .map(b -> b.getNeighborhood())
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+    }
+
+    static double averagePriceForOneCategory(List<Building> bs, Category cat) {
+        return bs.stream()
+                .filter(b -> b.getCategory().equals(cat))
+                .mapToInt(b -> (int) b.getPrice())
+                .average()
+                .orElse(0);
+
+    }
+
+    static Map<Category, Double> averagePricePerCategory(List<Building> bs) {
+//        return bs.stream()
+//                .distinct()
+//                .collect(Collectors.groupingBy());
+        return null;
+    }
+
+    static Map<String, Double> averagePricePerNeighborhood(List<Building> bs) {
+        //TODO
+        return null;
+    }
+
+
+    /**
+     * Some manual tests
+     */
+    public static void main(String[] args) {
+
+        List<Building> buildings = List.of(
+                new Building(Category.OFFICE, 10, "tudor"),
+                new Building(Category.OFFICE, 40, "centru"),
+                new Building(Category.OFFICE, 20, "pacurari"),
+                new Building(Category.RESIDENTIAL, 15, "pacurari"),
+                new Building(Category.HOSPITAL, 35, "pacurari"),
+                new Building(Category.HOSPITAL, 30, "copou"));
+
+        System.out.println("Actual categories: " + categoriesCount(buildings));
+        System.out.println("Actual neighborhoods: " + neighborhoodsList(buildings));
+
+        System.out.println("Average price for OFFICE category: " + averagePriceForOneCategory(buildings, Category.OFFICE));
+        System.out.println("Average price for RELIGIOUS category: " + averagePriceForOneCategory(buildings, Category.RELIGIOUS));
+
+        System.out.println("Average price per category: " + averagePricePerCategory(buildings));
+        System.out.println("Average price per neighborhood: " + averagePricePerNeighborhood(buildings));
+    }
+}

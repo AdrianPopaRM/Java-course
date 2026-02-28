@@ -1,0 +1,13 @@
+table {
+    border: forestgreen solid;
+}
+
+td {
+    padding: 10px;
+    border: red solid;
+    text-decoration: underline;
+}
+
+body {
+    background-color: lightblue;
+}

@@ -1,0 +1,29 @@
+<html>
+<head>
+    <link rel='stylesheet' type='text/css' href='notes.css'/>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>State</th>
+        </tr>
+        #foreach( $note in $notes)
+            <tr>
+                <td> $note.getId() </td>
+                <td> $note.getDescription() </td>
+                <td> $!note.getDueDate() </td>
+                <td> $note.getPriority() </td>
+                <td> $note.getState() </td>
+                <td> <a href="/edit?id=$note.getId()">Edit</a></td>
+            </tr>
+        #end
+    </table>
+
+    <br>
+    <a href="/add">Add new note</a>
+</body>

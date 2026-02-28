@@ -1,0 +1,64 @@
+package teme.w07_comparable.ex3_media_library;
+
+import java.util.Comparator;
+import java.util.Objects;
+
+abstract class MediaEntity {
+    private MediaType type;
+    private String title;
+    private int noOfDownloads;
+
+    MediaEntity(MediaType type, String title, int noOfDownloads) {
+        this.type = type;
+        this.title = title;
+        this.noOfDownloads = noOfDownloads;
+    }
+
+    String getTitle() {
+        return title;
+    }
+
+    public MediaType getType() {
+        return type;
+    }
+
+    public int getNoOfDownloads() {
+        return noOfDownloads;
+    }
+
+    public void setNoOfDownloads(int noOfDownloads) {
+        this.noOfDownloads = noOfDownloads;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        MediaEntity that = (MediaEntity) o;
+        return noOfDownloads == that.noOfDownloads &&
+                type == that.type &&
+                Objects.equals(title, that.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(type, title, noOfDownloads);
+    }
+
+    @Override
+    public String toString() {
+        return "MediaEntity{" +
+                "type=" + type +
+                ", title='" + title + '\'' +
+                ", noOfDownloads=" + noOfDownloads +
+                '}';
+    }
+}
+
+class SortByNoOfDownloads implements Comparator<MediaEntity> {
+
+    @Override
+    public int compare(MediaEntity me1, MediaEntity me2) {
+        return me2.getNoOfDownloads() - me1.getNoOfDownloads();
+    }
+}

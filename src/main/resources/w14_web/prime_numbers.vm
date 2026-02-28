@@ -1,0 +1,36 @@
+<html>
+<head>
+    <link rel='stylesheet' type='text/css' href='something.css'/>
+</head>
+<body>
+
+    <form method="post">
+        <label>UpperLimit</label>
+        <input type="number" name="upperlimit" min="1" max="1000000">
+        </br>
+        <label>LowerLimit</label>
+        <input type="number" name="lowerlimit" min="1" max="1000000">
+        </br>
+        </br>
+        <input type="submit">
+        </br>
+        </br>
+        </br>
+        </br>
+        <b>Total number of prime numbers found: $Numbers</b>
+        </br>
+        <b>Time spent: $TimeSpent [ms]</b>
+        </br>
+        </br>
+        </br>
+        </br>
+        <table>
+            <tr>
+                <th>Prime numbers found<th/>
+            </tr>
+            <tr>
+                <td>$PrimeNumbers</td>
+            </tr>
+        </table>
+    </form>
+</body>

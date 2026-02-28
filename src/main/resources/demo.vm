@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>Pagina mea cu Velocity!</title>
+</head>
+<style>
+    div {
+        background-color: aqua;
+        border: red solid;
+    }
+
+    table, tr, td {
+        border: 1px black solid;
+    }
+
+    td {
+        padding: 20px;
+    }
+
+    .new_div_class {
+        background-color: greenyellow;
+    }
+</style>
+
+<body>
+<h1> Hello, World? - VELOCITY</h1>
+<br>
+
+<i> How are you?...</i><br>
+
+<img src='earth.jpg' height='300' alt="Text inlocuitor pt Earth image" title="hint peste imagine">
+<br>
+
+<a href='http://www.google.com'> Go to google</a>
+
+<br/> <br/>
+
+<div>
+    <h3>Some other stuff with Velocity...</h3>
+    <table>
+        #foreach( $item in $items)
+            <tr>
+                <td> $item.id </td>
+                <td> $item.name </td>
+            </tr>
+        #end
+    </table>
+    #if( $isEdit)
+        <h1>EDITEZ</h1>
+    #else
+        <h1>ADAUG</h1>
+    #end
+</div>
+<br/> <br/>
+<br/> <br/>
+<br/> <br/>
+<br/> <br/>
+<br/> <br/>
+<div class="new_div_class">this is another div</div>
+</body>
+
+</html>

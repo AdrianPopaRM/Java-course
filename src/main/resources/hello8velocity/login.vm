@@ -1,0 +1,16 @@
+<html>
+#if($!errorMessage)
+<h2 style='color: red'>$errorMessage</h2>
+#end
+
+<h1>Login page</h1>
+<br/>
+<form method='POST'>
+                   <label>Name</label>
+                   <input type='text' name='username' required value='$!name'/>
+                   <br/>
+                   <label>Password</label>
+                   <input type='password' name='password'/>
+                   <br/>
+                   <input type='submit' value='Login' />
+</form>

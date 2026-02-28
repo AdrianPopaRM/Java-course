@@ -1,0 +1,13 @@
+body {
+    color: #32608A;
+}
+
+table, th, td {
+  border: 3px solid #772072;
+  border-collapse: collapse;
+}
+
+th, td {
+  font-size: 14px;
+  padding: 10px;
+}
